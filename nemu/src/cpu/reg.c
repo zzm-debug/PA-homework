@@ -41,3 +41,12 @@ void reg_test() {
 
   assert(eip_sample == cpu.eip);
 }
+
+void isa_reg_display(void) {
+    printf("General Registers:\n");
+    printf("EAX: 0x%08x\tECX: 0x%08x\tEDX: 0x%08x\tEBX: 0x%08x\n",
+           cpu.eax, cpu.ecx, cpu.edx, cpu.ebx);
+    printf("ESP: 0x%08x\tEBP: 0x%08x\tESI: 0x%08x\tEDI: 0x%08x\n",
+           cpu.esp, cpu.ebp, cpu.esi, cpu.edi);
+    printf("EIP: 0x%08x\n", cpu.eip);
+}
