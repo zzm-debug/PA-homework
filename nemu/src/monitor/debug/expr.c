@@ -250,7 +250,7 @@ static bool make_token(char *e) {
             break;
           default: continue; // Skip non-operator tokens
         }
-        if ((!is_Unary_operator&&precedence > max_precedence)||(is_Unary_operator&&precedence >= max_precedence)) {
+        if ((!is_Unary_operator&&precedence >= max_precedence)||(is_Unary_operator&&precedence > max_precedence)) {
           max_precedence = precedence;
           op = i;
         }
