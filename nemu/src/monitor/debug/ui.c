@@ -74,17 +74,30 @@ static int cmd_x(char *args) {
     return 0;
   }
 
-  char *N_str = strtok(args, " ");
-  char *EXPR_str = strtok(NULL, " ");
+  char *expr_str = NULL;
+  int N = strtol(args, &expr_str, 10);
 
-  if (N_str == NULL || EXPR_str == NULL) {
-    printf("Invalid arguments for command 'x'\n");
+  if (expr_str == args) {
+    printf("Invalid N\n");
     return 0;
   }
 
-  int N = atoi(N_str);
+  while (*expr_str == ' ') {
+    expr_str++;
+  }
+
+  if (*expr_str == '\0') {
+    printf("Invalid expression\n");
+    return 0;
+  }
+
+  if (N <= 0) {
+    printf("Invalid N\n");
+    return 0;
+  }
+
   bool success = true;
-  rtlreg_t addr = expr(EXPR_str, &success);
+  rtlreg_t addr = expr(expr_str, &success);
   if (!success) { printf("Invalid expression\n"); return 0; }
   if (N <= 0) { printf("Invalid N\n"); return 0; }
 

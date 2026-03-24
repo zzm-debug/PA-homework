@@ -192,7 +192,7 @@ static bool make_token(char *e) {
 
   int find_main_op(int p, int q) {
     int op = -1;
-    int min_precedence = 100; // Initialize with a large value
+    int max_precedence = 0; // Initialize with a low value
     int parentheses_count = 0;
 
     for (int i = p; i <= q; i++) {
@@ -250,8 +250,8 @@ static bool make_token(char *e) {
             break;
           default: continue; // Skip non-operator tokens
         }
-        if ((!is_Unary_operator&&precedence < min_precedence)||(is_Unary_operator&&precedence <= min_precedence)) {
-          min_precedence = precedence;
+        if ((!is_Unary_operator&&precedence > max_precedence)||(is_Unary_operator&&precedence >= max_precedence)) {
+          max_precedence = precedence;
           op = i;
         }
       }
