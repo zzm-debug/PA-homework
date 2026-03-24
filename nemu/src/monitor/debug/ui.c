@@ -101,9 +101,18 @@ static int cmd_x(char *args) {
   if (!success) { printf("Invalid expression\n"); return 0; }
   if (N <= 0) { printf("Invalid N\n"); return 0; }
 
+  const uint32_t PMEM_SIZE = 128 * 1024 * 1024;   
+  const uint32_t READ_LEN = 4;
 
   for (int i = 0; i < N; i++) {
-    printf("0x%08x: 0x%08x\n", addr + i * 4, vaddr_read(addr + i * 4, 4));
+    uint32_t cur = addr + i * READ_LEN;
+
+    if (cur > PMEM_SIZE - READ_LEN) {
+      printf("Address 0x%08x is out of bound\n", cur);
+      return 0;
+    }
+
+    printf("0x%08x: 0x%08x\n", cur, vaddr_read(cur, READ_LEN));
   }
   return 0;
 }
