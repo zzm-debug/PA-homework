@@ -66,7 +66,6 @@ int delete_wp(int no) {
     prev = p;
     p = p->next;
   }
-  Assert(0,"Watchpoint %d not found!\n", no);
   return -1;
 }
 

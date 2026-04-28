@@ -74,23 +74,45 @@ static int cmd_x(char *args) {
     return 0;
   }
 
-  char *N_str = strtok(args, " ");
-  char *EXPR_str = strtok(NULL, " ");
+  char *expr_str = NULL;
+  int N = strtol(args, &expr_str, 10);
 
-  if (N_str == NULL || EXPR_str == NULL) {
-    printf("Invalid arguments for command 'x'\n");
+  if (expr_str == args) {
+    printf("Invalid N\n");
     return 0;
   }
 
-  int N = atoi(N_str);
+  while (*expr_str == ' ') {
+    expr_str++;
+  }
+
+  if (*expr_str == '\0') {
+    printf("Invalid expression\n");
+    return 0;
+  }
+
+  if (N <= 0) {
+    printf("Invalid N\n");
+    return 0;
+  }
+
   bool success = true;
-  rtlreg_t addr = expr(EXPR_str, &success);
+  rtlreg_t addr = expr(expr_str, &success);
   if (!success) { printf("Invalid expression\n"); return 0; }
   if (N <= 0) { printf("Invalid N\n"); return 0; }
 
+  const uint32_t PMEM_SIZE = 128 * 1024 * 1024;   
+  const uint32_t READ_LEN = 4;
 
   for (int i = 0; i < N; i++) {
-    printf("0x%08x: 0x%08x\n", addr + i * 4, vaddr_read(addr + i * 4, 4));
+    uint32_t cur = addr + i * READ_LEN;
+
+    if (cur > PMEM_SIZE - READ_LEN) {
+      printf("Address 0x%08x is out of bound\n", cur);
+      return 0;
+    }
+
+    printf("0x%08x: 0x%08x\n", cur, vaddr_read(cur, READ_LEN));
   }
   return 0;
 }
