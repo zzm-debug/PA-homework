@@ -15,7 +15,6 @@ make_EHelper(push) {
 make_EHelper(pop) {
   //TODO();
   rtl_pop(&id_dest->val);
-  printf("POP\n");
 
   print_asm_template1(pop);
 }
