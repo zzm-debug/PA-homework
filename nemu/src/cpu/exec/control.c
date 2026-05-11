@@ -28,13 +28,18 @@ make_EHelper(call) {
   //TODO();
   rtl_push(&decoding.seq_eip);
   decoding.is_jmp = 1;
+  printf("CALL: seq_eip=%08x jmp_eip=%08x esp=%08x\n",
+    decoding.seq_eip, decoding.jmp_eip, cpu.esp);
 
   print_asm("call %x", decoding.jmp_eip);
 }
 
 make_EHelper(ret) {
   //TODO();
+  printf("RET before: esp=%08x\n", cpu.esp);
   rtl_pop(&decoding.jmp_eip);
+  printf("RET after: jmp_eip=%08x esp=%08x\n",
+  decoding.jmp_eip, cpu.esp);
   decoding.is_jmp = 1;
 
   print_asm("ret");
