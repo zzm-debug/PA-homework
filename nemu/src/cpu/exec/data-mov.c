@@ -8,7 +8,6 @@ make_EHelper(mov) {
 make_EHelper(push) {
   //TODO();
   rtl_push(&id_dest->val);
-  printf("PUSH\n");
 
   print_asm_template1(push);
 }
