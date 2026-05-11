@@ -13,6 +13,21 @@ enum { R_AL, R_CL, R_DL, R_BL, R_AH, R_CH, R_DH, R_BH };
  * cpu.gpr[1]._8[1], we will get the 'ch' register. Hint: Use `union'.
  * For more details about the register encoding scheme, see i386 manual.
  */
+typedef union {
+   struct {
+      uint32_t CF:1;
+      uint32_t :5;
+      uint32_t ZF:1;
+      uint32_t SF:1;
+      uint32_t :1;
+      uint32_t IF:1;
+      uint32_t :1;
+      uint32_t OF:1;
+      uint32_t :20;
+   };
+   uint32_t val;
+}EFLAGS;
+
 
  typedef struct {
   union {
@@ -28,6 +43,7 @@ enum { R_AL, R_CL, R_DL, R_BL, R_AH, R_CH, R_DH, R_BH };
   };
 
   vaddr_t eip;
+  EFLAGS eflags;
 } CPU_state;
 
 extern CPU_state cpu;
