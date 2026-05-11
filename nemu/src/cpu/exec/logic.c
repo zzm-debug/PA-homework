@@ -15,6 +15,7 @@ make_EHelper(and) {
 make_EHelper(xor) {
   //TODO();
   rtl_xor(&t2, &id_dest->val, &id_src->val);
+  printf("XOR\n");
   operand_write(id_dest, &t2);
 
   print_asm_template2(xor);
