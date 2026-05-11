@@ -267,9 +267,12 @@ make_DHelper(a2O) {
 }
 
 make_DHelper(J) {
+  printf("decode_J before: eip=%08x width=%d\n", *eip, id_dest->width);
   decode_op_SI(eip, id_dest, false);
   // the target address can be computed in the decode stage
+  printf("decode_J after : eip=%08x simm=%08x\n", *eip, id_dest->simm);
   decoding.jmp_eip = id_dest->simm + *eip;
+  printf("decode_J jmp_eip=%08x\n", decoding.jmp_eip);
 }
 
 make_DHelper(push_SI) {
