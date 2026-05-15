@@ -28,8 +28,7 @@ make_EHelper(call) {
   //TODO();
   rtl_li(&t1, decoding.seq_eip);
   rtl_push(&t1);
-  
-  rtl_push(&decoding.seq_eip);
+
   decoding.is_jmp = 1;
 
   print_asm("call %x", decoding.jmp_eip);
