@@ -163,11 +163,14 @@ static inline void rtl_push(const rtlreg_t* src1) {
 static inline void rtl_pop(rtlreg_t* dest) {
   // dest <- M[esp]
   // esp <- esp + 4
+  rtlreg_t old_esp;
+  rtlreg_t new_esp;
 
-  rtl_lr_l(&t0, R_ESP);
-  rtl_lm(dest, &t0, 4);
-  rtl_addi(&t0, &t0, 4);
-  rtl_sr_l(R_ESP, &t0);
+  rtl_lr_l(&old_esp, R_ESP);
+  rtl_lm(dest, &old_esp, 4);
+
+  new_esp = old_esp + 4;
+  rtl_sr_l(R_ESP, &new_esp);
   //TODO();
 }
 
