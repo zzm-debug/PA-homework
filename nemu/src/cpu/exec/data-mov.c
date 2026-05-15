@@ -7,8 +7,8 @@ make_EHelper(mov) {
 
 make_EHelper(push) {
   //TODO();
-  rtl_sext(&t0, &id_dest->val, id_dest->width);  
-  rtl_push(&t0);
+  rtl_sext(&t1, &id_dest->val, id_dest->width);  
+  rtl_push(&t1);
 
   print_asm_template1(push);
 }

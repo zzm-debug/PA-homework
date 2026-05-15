@@ -42,9 +42,6 @@ make_EHelper(sub) {
   rtl_and(&t0, &t0, &t1);
   rtl_msb(&t0, &t0, id_dest->width);
   rtl_set_OF(&t0);
-  printf("SUB eip=%08x dest=%08x src=%08x result=%08x op=%s,%s\n",
-    decoding.seq_eip, id_dest->val, id_src->val, t2,
-    id_dest->str, id_src->str);
   
   print_asm_template2(sub);
 }
