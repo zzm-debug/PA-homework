@@ -12,6 +12,11 @@ uint8_t pmem[PMEM_SIZE];
 /* Memory accessing interfaces */
 
 uint32_t paddr_read(paddr_t addr, int len) {
+  if (addr >= PMEM_SIZE) {
+    printf("BAD paddr_read: addr=%08x len=%d eip=%08x esp=%08x ebp=%08x eax=%08x ecx=%08x edx=%08x ebx=%08x esi=%08x edi=%08x\n",
+        addr, len, cpu.eip, cpu.esp, cpu.ebp, cpu.eax, cpu.ecx, cpu.edx, cpu.ebx, cpu.esi, cpu.edi);
+  }
+
   return pmem_rw(addr, uint32_t) & (~0u >> ((4 - len) << 3));
 }
 
