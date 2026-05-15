@@ -20,7 +20,8 @@ make_EHelper(and) {
   rtl_update_ZFSF(&t2, id_dest->width);
   rtl_set_CF(&tzero);
   rtl_set_OF(&tzero);
-
+  printf("AND eip=%08x dest=%08x src=%08x result=%08x\n",
+    decoding.seq_eip, id_dest->val, id_src->val, t2);
 
   print_asm_template2(and);
 }
