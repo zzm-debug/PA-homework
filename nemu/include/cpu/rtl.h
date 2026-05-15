@@ -138,7 +138,14 @@ static inline void rtl_not(rtlreg_t* dest) {
 
 static inline void rtl_sext(rtlreg_t* dest, const rtlreg_t* src1, int width) {
   // dest <- signext(src1[(width * 8 - 1) .. 0])
-  TODO();
+  //TODO();
+  uint32_t val = *src1 ;
+  if(width < 4) {
+    val = val & ((1u << (width * 8)) - 1);
+  
+  uint32_t mask = 1u << (width * 8 - 1);
+  *dest = (val ^ mask) - mask;
+  }
 }
 
 static inline void rtl_push(const rtlreg_t* src1) {
@@ -165,17 +172,20 @@ static inline void rtl_pop(rtlreg_t* dest) {
 
 static inline void rtl_eq0(rtlreg_t* dest, const rtlreg_t* src1) {
   // dest <- (src1 == 0 ? 1 : 0)
-  TODO();
+  //TODO();
+  *dest = (*src1 == 0);
 }
 
 static inline void rtl_eqi(rtlreg_t* dest, const rtlreg_t* src1, int imm) {
   // dest <- (src1 == imm ? 1 : 0)
-  TODO();
+  //TODO();
+  *dest = (*src1 == imm);
 }
 
 static inline void rtl_neq0(rtlreg_t* dest, const rtlreg_t* src1) {
   // dest <- (src1 != 0 ? 1 : 0)
-  TODO();
+  //TODO();
+  *dest = (*src1 != 0);
 }
 
 static inline void rtl_msb(rtlreg_t* dest, const rtlreg_t* src1, int width) {
@@ -209,5 +219,35 @@ static inline void rtl_update_ZFSF(const rtlreg_t* result, int width) {
   rtl_update_ZF(result, width);
   rtl_update_SF(result, width);
 }
+
+/*static inline void rtl_setcc(rtlreg_t *dest, uint8_t subcode) {
+  rtlreg_t cf, of, zf, sf;
+
+  rtl_get_CF(&cf);
+  rtl_get_OF(&of);
+  rtl_get_ZF(&zf);
+  rtl_get_SF(&sf);
+
+  switch (subcode) {
+    case 0x0: *dest = of; break;                    // o
+    case 0x1: *dest = !of; break;                   // no
+    case 0x2: *dest = cf; break;                    // b/c/nae
+    case 0x3: *dest = !cf; break;                   // ae/nb/nc
+    case 0x4: *dest = zf; break;                    // e/z
+    case 0x5: *dest = !zf; break;                   // ne/nz
+    case 0x6: *dest = cf || zf; break;              // be/na
+    case 0x7: *dest = !(cf || zf); break;           // a/nbe
+    case 0x8: *dest = sf; break;                    // s
+    case 0x9: *dest = !sf; break;                   // ns
+    case 0xa:  assert(0); break;            // 你们如果没实现 PF，先别做
+    case 0xb:  assert(0); break;
+    case 0xc: *dest = (sf != of); break;            // l/nge
+    case 0xd: *dest = (sf == of); break;            // ge/nl
+    case 0xe: *dest = zf || (sf != of); break;      // le/ng
+    case 0xf: *dest = !zf && (sf == of); break;     // g/nle
+    default: assert(0);
+  }
+}*/
+
 
 #endif

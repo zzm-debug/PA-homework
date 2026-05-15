@@ -7,7 +7,8 @@ make_EHelper(mov) {
 
 make_EHelper(push) {
   //TODO();
-  rtl_push(&id_dest->val);
+  rtl_sext(&t0, &id_dest->val, id_dest->width);  
+  rtl_push(&t0);
 
   print_asm_template1(push);
 }
@@ -32,14 +33,17 @@ make_EHelper(popa) {
 }
 
 make_EHelper(leave) {
-  TODO();
+  //TODO();
+  rtl_mv(&cpu.esp, &cpu.ebp);
+  rtl_pop(&cpu.ebp);
 
   print_asm("leave");
 }
 
 make_EHelper(cltd) {
   if (decoding.is_operand_size_16) {
-    TODO();
+    //TODO();
+    cpu.edx = (cpu.eax & 0x80000000) ? 0xffff : 0;
   }
   else {
     TODO();
