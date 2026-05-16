@@ -3,6 +3,10 @@
 make_EHelper(jmp) {
   // the target address is calculated at the decode stage
   decoding.is_jmp = 1;
+  
+  if (id_dest->type == OP_TYPE_REG || id_dest->type == OP_TYPE_MEM) {
+    decoding.jmp_eip = id_dest->val;
+  }
 
   print_asm("jmp %x", decoding.jmp_eip);
 }
@@ -28,6 +32,10 @@ make_EHelper(call) {
   //TODO();
   rtl_li(&t1, decoding.seq_eip);
   rtl_push(&t1);
+  
+  if (id_dest->type == OP_TYPE_REG || id_dest->type == OP_TYPE_MEM) {
+    decoding.jmp_eip = id_dest->val;
+  }
 
   decoding.is_jmp = 1;
 
