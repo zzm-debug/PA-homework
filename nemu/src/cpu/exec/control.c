@@ -29,7 +29,7 @@ make_EHelper(call) {
   rtl_li(&t1, decoding.seq_eip);
   rtl_push(&t1);
 
-  if (decoding.opcode == 0xff) {
+  if (id_dest->type == OP_TYPE_REG || id_dest->type == OP_TYPE_MEM) {
     decoding.jmp_eip = id_dest->val;
   }
 
