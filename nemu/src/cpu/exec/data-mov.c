@@ -22,8 +22,8 @@ make_EHelper(pop) {
 }
 
 make_EHelper(pusha) {
-  TODO();
-
+  //TODO();
+  
   print_asm("pusha");
 }
 
@@ -35,8 +35,11 @@ make_EHelper(popa) {
 
 make_EHelper(leave) {
   //TODO();
-  rtl_mv(&cpu.esp, &cpu.ebp);
-  rtl_pop(&cpu.ebp);
+  rtl_lr_l(&t0, R_EBP);
+  rtl_sr_l(R_ESP, &t0);
+   
+  rtl_pop(&t1);
+  rtl_sr_l(R_EBP, &t1);
 
   print_asm("leave");
 }
