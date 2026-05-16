@@ -47,10 +47,11 @@ make_EHelper(leave) {
 make_EHelper(cltd) {
   if (decoding.is_operand_size_16) {
     //TODO();
-    cpu.edx = (cpu.eax & 0x80000000) ? 0xffff : 0;
+    cpu.edx = (cpu.eax & 0x8000) ? 0xffff : 0;
   }
   else {
-    TODO();
+    //TODO();
+    cpu.edx = (cpu.eax & 0x80000000) ? 0xffffffff : 0;
   }
 
   print_asm(decoding.is_operand_size_16 ? "cwtl" : "cltd");
