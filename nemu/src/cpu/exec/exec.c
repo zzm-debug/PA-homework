@@ -101,9 +101,22 @@ make_group(gp4,
     EMPTY, EMPTY, EMPTY, EMPTY)
 
   /* 0xff */
-make_group(gp5,
+/*make_group(gp5,
     EX(inc), EX(dec), EX(call), EX(call),
-    EX(jmp), EX(jmp), EX(push), EMPTY)
+    EX(jmp), EX(jmp), EX(push), EMPTY)*/
+
+static opcode_entry opcode_table_gp5[8] = {
+  /* 0x00 */ EX(inc), EX(dec), EX(call), EMPTY,
+  /* 0x04 */ EX(jmp), EMPTY, EX(push), EMPTY
+};
+
+static make_EHelper(gp5) {
+  if (decoding.ext_opcode == 2 || decoding.ext_opcode == 4) {
+    decoding.jmp_eip = id_dest->val;
+  }
+
+  idex(eip, &opcode_table_gp5[decoding.ext_opcode]);
+}
 
   /* 0x0f 0x01*/
 make_group(gp7,

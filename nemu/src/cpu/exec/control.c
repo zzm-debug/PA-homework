@@ -29,10 +29,6 @@ make_EHelper(call) {
   rtl_li(&t1, decoding.seq_eip);
   rtl_push(&t1);
 
-  if (id_dest->type == OP_TYPE_REG || id_dest->type == OP_TYPE_MEM) {
-    decoding.jmp_eip = id_dest->val;
-  }
-
   decoding.is_jmp = 1;
 
   print_asm("call %x", decoding.jmp_eip);
