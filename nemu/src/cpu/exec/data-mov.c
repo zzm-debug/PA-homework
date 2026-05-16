@@ -47,11 +47,24 @@ make_EHelper(leave) {
 make_EHelper(cltd) {
   if (decoding.is_operand_size_16) {
     //TODO();
-    cpu.edx = (cpu.eax & 0x8000) ? 0xffff : 0;
+    rtl_lr_w(&t1, R_EAX);          // AX
+    if (t1 & 0x8000) {
+      rtl_li(&t0, 0xffff);
+    } else {
+      rtl_li(&t0, 0);
+    }
+    rtl_sr_w(R_EDX, &t0);   
+
   }
   else {
     //TODO();
-    cpu.edx = (cpu.eax & 0x80000000) ? 0xffffffff : 0;
+    rtl_lr_l(&t1,R_EAX);
+    if (t1 & 0x80000000) {
+      rtl_li(&t0, 0xffffffff);
+    } else {
+      rtl_li(&t0, 0);
+    }
+    rtl_sr_l(R_EDX, &t0);          // EDX
   }
 
   print_asm(decoding.is_operand_size_16 ? "cwtl" : "cltd");
