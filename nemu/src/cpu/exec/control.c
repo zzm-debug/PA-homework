@@ -29,6 +29,10 @@ make_EHelper(call) {
   rtl_li(&t1, decoding.seq_eip);
   rtl_push(&t1);
 
+  if (decoding.opcode == 0xff) {
+    decoding.jmp_eip = id_dest->val;
+  }
+
   decoding.is_jmp = 1;
 
   print_asm("call %x", decoding.jmp_eip);
