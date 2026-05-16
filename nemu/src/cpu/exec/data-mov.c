@@ -8,13 +8,7 @@ make_EHelper(mov) {
 make_EHelper(push) {
   //TODO();
   rtl_sext(&t1, &id_dest->val, id_dest->width);
-
-  printf("PUSH eip=%08x op=%s width=%d val=%08x esp_before=%08x\n",
-      decoding.seq_eip, id_dest->str, id_dest->width, t1, cpu.esp);
-
   rtl_push(&t1);
-
-  printf("PUSH esp_after=%08x\n", cpu.esp);
 
   print_asm_template1(push);
 }

@@ -36,14 +36,7 @@ make_EHelper(call) {
 
 make_EHelper(ret) {
   //TODO();
-  printf("RET before: eip=%08x esp=%08x ebp=%08x eax=%08x ecx=%08x edx=%08x ebx=%08x\n",
-      decoding.seq_eip, cpu.esp, cpu.ebp, cpu.eax, cpu.ecx, cpu.edx, cpu.ebx);
-
   rtl_pop(&decoding.jmp_eip);
-
-  printf("RET after : target=%08x esp=%08x\n",
-      decoding.jmp_eip, cpu.esp);
-
   decoding.is_jmp = 1;
 
   print_asm("ret");
