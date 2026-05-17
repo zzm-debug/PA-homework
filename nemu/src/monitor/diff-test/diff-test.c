@@ -149,7 +149,28 @@ void difftest_step(uint32_t eip) {
 
   // TODO: Check the registers state with QEMU.
   // Set `diff` as `true` if they are not the same.
-  TODO();
+  //TODO();
+  #define CHECK_REG(reg) \
+    do { \
+      if (cpu.reg != r.reg) { \
+        printf("DIFFTEST: " #reg " is different at eip = 0x%08x\n", eip); \
+        printf("  NEMU: 0x%08x\n", cpu.reg); \
+        printf("  QEMU: 0x%08x\n", r.reg); \
+        diff = true; \
+      } \
+    } while (0)
+
+    CHECK_REG(eax);
+    CHECK_REG(ecx);
+    CHECK_REG(edx);
+    CHECK_REG(ebx);
+    CHECK_REG(esp);
+    CHECK_REG(ebp);
+    CHECK_REG(esi);
+    CHECK_REG(edi);
+    CHECK_REG(eip);
+
+  #undef CHECK_REG
 
   if (diff) {
     nemu_state = NEMU_END;
