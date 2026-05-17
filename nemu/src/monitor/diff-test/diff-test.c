@@ -31,6 +31,7 @@ void diff_test_skip_nemu() { is_skip_nemu = true; }
     regs.esi = cpu.esi; \
     regs.edi = cpu.edi; \
     regs.eip = cpu.eip; \
+    regs.eflags = cpu.eflags.val; \
   } while (0)
 
 static uint8_t mbr[] = {
@@ -169,6 +170,13 @@ void difftest_step(uint32_t eip) {
     CHECK_REG(esi);
     CHECK_REG(edi);
     CHECK_REG(eip);
+
+    if (cpu.eflags.val != r.eflags) {
+      printf("DIFFTEST: eflags is different at eip = 0x%08x\n", eip);
+      printf("  NEMU: 0x%08x\n", cpu.eflags.val);
+      printf("  QEMU: 0x%08x\n", r.eflags);
+      diff = true;
+    }
 
   #undef CHECK_REG
 
