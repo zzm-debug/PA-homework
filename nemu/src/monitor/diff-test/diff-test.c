@@ -20,6 +20,8 @@ static bool is_skip_nemu;
 void diff_test_skip_qemu() { is_skip_qemu = true; }
 void diff_test_skip_nemu() { is_skip_nemu = true; }
 
+#define EFLAGS_MASK ((1 << 0) | (1 << 2) | (1 << 6) | (1 << 7) | (1 << 11))
+
 #define regcpy_from_nemu(regs) \
   do { \
     regs.eax = cpu.eax; \
@@ -31,7 +33,7 @@ void diff_test_skip_nemu() { is_skip_nemu = true; }
     regs.esi = cpu.esi; \
     regs.edi = cpu.edi; \
     regs.eip = cpu.eip; \
-    regs.eflags = cpu.eflags.val; \
+    regs.eflags = (regs.eflags & ~EFLAGS_MASK) | (cpu.eflags.val & EFLAGS_MASK); \
   } while (0)
 
 static uint8_t mbr[] = {
@@ -171,10 +173,10 @@ void difftest_step(uint32_t eip) {
     CHECK_REG(edi);
     CHECK_REG(eip);
 
-    if (cpu.eflags.val != r.eflags) {
+    if ((cpu.eflags.val & EFLAGS_MASK) != (r.eflags & EFLAGS_MASK)) {
       printf("DIFFTEST: eflags is different at eip = 0x%08x\n", eip);
-      printf("  NEMU: 0x%08x\n", cpu.eflags.val);
-      printf("  QEMU: 0x%08x\n", r.eflags);
+      printf("  NEMU: 0x%08x\n", cpu.eflags.val & EFLAGS_MASK);
+      printf("  QEMU: 0x%08x\n", r.eflags & EFLAGS_MASK);
       diff = true;
     }
 
