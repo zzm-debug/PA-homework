@@ -47,7 +47,7 @@ void pio_write(ioaddr_t, int, uint32_t);
 make_EHelper(in) {
   //TODO();
   uint16_t port = id_src->val;
-  uint32_t data = pio_read(port ,id_dest->width);
+  rtlreg_t data = pio_read(port ,id_dest->width);
   operand_write(id_dest, &data);
 
   print_asm_template2(in);
