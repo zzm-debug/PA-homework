@@ -55,6 +55,7 @@ make_EHelper(nop);
 make_EHelper(dec);
 make_EHelper(in);
 make_EHelper(out);
+make_EHelper(cwtl);
 
 static inline void set_width(int width) {
   if (width == 0) {
@@ -153,7 +154,7 @@ opcode_entry opcode_table [512] = {
   /* 0x8c */	IDEXW(mov_G2E,mov,2), IDEX(lea_M2G,lea), IDEXW(mov_E2G,mov,2), EMPTY,
   /* 0x90 */	EX(nop), EMPTY, EMPTY, EMPTY,
   /* 0x94 */	EMPTY, EMPTY, EMPTY, EMPTY,
-  /* 0x98 */	EMPTY, EX(cltd), IDEX(J,call), EMPTY,
+  /* 0x98 */	EX(cwtl), EX(cltd), IDEX(J,call), EMPTY,
   /* 0x9c */	EMPTY, EMPTY, EMPTY, EMPTY,
   /* 0xa0 */	IDEXW(O2a, mov, 1), IDEX(O2a, mov), IDEXW(a2O, mov, 1), IDEX(a2O, mov),
   /* 0xa4 */	EMPTY, EMPTY, EMPTY, EMPTY,

@@ -72,10 +72,16 @@ make_EHelper(cltd) {
 
 make_EHelper(cwtl) {
   if (decoding.is_operand_size_16) {
-    TODO();
+    //TODO();
+    rtl_lr_b(&t0, R_EAX);
+    rtl_sext(&t0, &t0, 2);
+    rtl_sr_l(R_EAX, &t0);
   }
   else {
-    TODO();
+    //TODO();
+    rtl_lr_l(&t0, R_EAX);
+    rtl_sext(&t0, &t0, 4);
+    rtl_sr_l(R_EAX, &t0);
   }
 
   print_asm(decoding.is_operand_size_16 ? "cbtw" : "cwtl");
