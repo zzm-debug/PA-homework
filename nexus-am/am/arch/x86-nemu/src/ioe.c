@@ -33,6 +33,6 @@ void _draw_sync() {
 }
 
 int _read_key() {
-  int key=inl(I8042_DATA_PORT);
+  int key=inb(I8042_DATA_PORT);
   return key;
 }
