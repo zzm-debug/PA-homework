@@ -44,6 +44,7 @@ void send_key(uint8_t scancode, bool is_keydown) {
     key_queue[key_r] = am_scancode;
     key_r = (key_r + 1) % KEY_QUEUE_LEN;
   }
+  printf("send_key: scancode=%d %s\n", scancode, is_keydown ? "down" : "up");
 }
 
 void i8042_io_handler(ioaddr_t addr, int len, bool is_write) {
