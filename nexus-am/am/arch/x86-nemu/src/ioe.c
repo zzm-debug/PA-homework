@@ -5,6 +5,8 @@
 #define I8042_DATA_PORT 0x60
 static unsigned long boot_time;
 
+extern int printf(const char *fmt, ...);
+
 void _ioe_init() {
   boot_time = inl(RTC_PORT);
 }
@@ -34,5 +36,8 @@ void _draw_sync() {
 
 int _read_key() {
   int key=inb(I8042_DATA_PORT);
+  if (key != _KEY_NONE) {
+    printf("read_key: %d 0x%x\n", key, key);
+  }
   return key;
 }
