@@ -47,8 +47,6 @@ void send_key(uint8_t scancode, bool is_keydown) {
 }
 
 void i8042_io_handler(ioaddr_t addr, int len, bool is_write) {
-  printf("i8042_io_handler: addr=0x%x len=%d is_write=%d key_f=%d key_r=%d\n",
-      addr, len, is_write, key_f, key_r);
   if (!is_write) {
     if (addr == I8042_DATA_PORT) {
       i8042_status_port_base[0] &= ~I8042_STATUS_HASKEY_MASK;
