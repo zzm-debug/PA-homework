@@ -97,3 +97,50 @@ make_EHelper(not) {
 
   print_asm_template1(not);
 }
+
+make_EHelper(rol) {
+  uint32_t val = id_dest->val;
+  uint32_t count = id_src->val & 0x1f;
+  uint32_t width = id_dest->width;
+  uint32_t bits = width * 8;
+
+  uint32_t mask;
+  if (width == 1) {
+    mask = 0xff;
+  } else if (width == 2) {
+    mask = 0xffff;
+  } else {
+    mask = 0xffffffff;
+  }
+
+  val &= mask;
+
+  if (count != 0) {
+    count %= bits;
+
+    uint32_t res;
+    if (count == 0) {
+      res = val;
+    } else {
+      res = ((val << count) | (val >> (bits - count))) & mask;
+    }
+
+    operand_write(id_dest, &res);
+
+    /*
+     * ROL:
+     * CF = result 的最低位
+     * OF 只有 count == 1 时有定义，OF = MSB(result) XOR CF
+     */
+    rtlreg_t cf = res & 0x1;
+    rtl_set_CF(&cf);
+
+    if ((id_src->val & 0x1f) == 1) {
+      rtlreg_t msb = (res >> (bits - 1)) & 0x1;
+      rtlreg_t of = msb ^ cf;
+      rtl_set_OF(&of);
+    }
+  }
+
+  print_asm_template2(rol);
+}
