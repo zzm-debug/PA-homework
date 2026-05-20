@@ -54,7 +54,6 @@ void i8042_io_handler(ioaddr_t addr, int len, bool is_write) {
     else if (addr == I8042_STATUS_PORT) {
       if ((i8042_status_port_base[0] & I8042_STATUS_HASKEY_MASK) == 0) {
         if (key_f != key_r) {
-          printf("read key: %d\n", key_queue[key_f]);
           i8042_data_port_base[0] = key_queue[key_f];
           i8042_status_port_base[0] |= I8042_STATUS_HASKEY_MASK;
           key_f = (key_f + 1) % KEY_QUEUE_LEN;
